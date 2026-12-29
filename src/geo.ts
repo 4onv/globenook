@@ -42,6 +42,23 @@ export function distanceBetween(a: Place, b: Place): number {
 }
 
 /**
+ * Initial great-circle bearing from a to b in degrees clockwise from north,
+ * in [0, 360). Coincident places return 0.
+ */
+export function bearingBetween(a: Place, b: Place): number {
+	assertLonLat(a.lon, a.lat, a.name ?? "first place");
+	assertLonLat(b.lon, b.lat, b.name ?? "second place");
+	const delta = (b.lon - a.lon) % 360;
+	if (a.lat === b.lat && (delta === 0 || Math.abs(a.lat) === 90)) return 0;
+	const lat1 = CesiumMath.toRadians(a.lat);
+	const lat2 = CesiumMath.toRadians(b.lat);
+	const dLon = CesiumMath.toRadians(delta);
+	const east = Math.sin(dLon) * Math.cos(lat2);
+	const north = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+	return (CesiumMath.toDegrees(Math.atan2(east, north)) + 360) % 360;
+}
+
+/**
  * The place reached by travelling `distance` meters from `start` along a
  * great circle, starting at `bearing` degrees clockwise from north.
  */

@@ -2,6 +2,7 @@ import { Cartographic, EllipsoidGeodesic, Math as CesiumMath, Rectangle } from "
 import { describe, expect, it } from "vitest";
 import {
 	assertLonLat,
+	bearingBetween,
 	boundsOf,
 	destinationPoint,
 	distanceBetween,
@@ -72,6 +73,32 @@ describe("distanceBetween", () => {
 		const a = { lon: 179.5, lat: 0 };
 		const b = { lon: -179.5, lat: 0 };
 		expect(distanceBetween(a, b) / 1000).toBeCloseTo(111.2, 0);
+	});
+});
+
+describe("bearingBetween", () => {
+	const origin = { lon: 0, lat: 0 };
+	it("measures clockwise from north and returns zero for coincident places", () => {
+		expect(bearingBetween(origin, { lon: 0, lat: 1 })).toBe(0);
+		expect(bearingBetween(origin, { lon: 1, lat: 0 })).toBe(90);
+		expect(bearingBetween(origin, { lon: 0, lat: -1 })).toBe(180);
+		expect(bearingBetween(origin, { lon: -1, lat: 0 })).toBe(270);
+		expect(bearingBetween(lagos, lagos)).toBe(0);
+	});
+
+	it("crosses the antimeridian and inverts destinationPoint", () => {
+		expect(bearingBetween({ lon: 179, lat: 0 }, { lon: -179, lat: 0 })).toBe(90);
+		const bearing = bearingBetween(lagos, london);
+		expect(bearing).toBeGreaterThanOrEqual(0);
+		expect(bearing).toBeLessThan(360);
+		const reached = destinationPoint(lagos, bearing, distanceBetween(lagos, london));
+		expect(reached.lon).toBeCloseTo(london.lon, 8);
+		expect(reached.lat).toBeCloseTo(london.lat, 8);
+	});
+
+	it("rejects invalid coordinates at either endpoint", () => {
+		expect(() => bearingBetween({ lon: 181, lat: 0 }, origin)).toThrow(RangeError);
+		expect(() => bearingBetween(origin, { lon: 0, lat: 91 })).toThrow(RangeError);
 	});
 });
 
