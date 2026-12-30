@@ -30,6 +30,7 @@ export {
 	type MarkerStyle,
 	type PlaceFeatureCollection,
 } from "./markers.js";
+export { parseTrackCsv } from "./csv.js";
 export {
 	addTrack,
 	toJulianDate,

@@ -96,6 +96,12 @@ const plane = addTrack(viewer, [
 viewer.trackedEntity = plane; // follow it
 ```
 
+You can also pass `parseTrackCsv(text)` to `addTrack`. Use one sample per line
+with an ISO 8601 `time`, `lon`, `lat` and optional `height` in meters. Headers
+can be in any order or case. The parser also accepts `longitude` or `lng`,
+`latitude`, and `altitude` or `alt`. It skips blank lines and reports the
+line number if a value is invalid.
+
 With a Cesium ion token, for terrain:
 
 ```ts
@@ -117,6 +123,7 @@ degrees and meters. Helpers that draw take a `Viewer`, or anything with an
 | `flyToPlaces(viewer, places, options?)` | Flies so every place is in view |
 | `addMarkers(viewer, places, style?)` | A dot and label per place; returns the entities |
 | `placesToGeoJson(places)` | Places as a GeoJSON `FeatureCollection` |
+| `parseTrackCsv(text)` | A list of track samples from comma-separated text |
 | `addTrack(viewer, samples, options?)` | A moving entity with its path; sets the clock to play the track |
 | `trackPosition(samples)` | The smoothed `SampledPositionProperty` behind `addTrack` |
 | `trackInterval(samples)` | The track's start and stop times |
@@ -144,8 +151,7 @@ credit that globenook adds.
 These are known gaps in version 0.1, and good places to start contributing:
 
 - Not on npm yet, so install it from GitHub.
-- No helpers yet for 3D Tiles, buildings, polygons or loading GPX and CSV
-  tracks.
+- No helpers yet for 3D Tiles, buildings, polygons or loading GPX tracks.
 - Distances use a spherical Earth, which is within about 0.5% of the true
   value. Use CesiumJS's `EllipsoidGeodesic` when you need more.
 - Without a token the globe is smooth; terrain needs Cesium ion or your own
