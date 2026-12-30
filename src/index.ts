@@ -2,6 +2,7 @@ export type { CameraTarget, MapTarget, Place, TrackSample } from "./types.js";
 export {
 	EARTH_RADIUS,
 	assertLonLat,
+	bearingBetween,
 	boundsOf,
 	destinationPoint,
 	distanceBetween,

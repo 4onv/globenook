@@ -130,6 +130,7 @@ degrees and meters. Helpers that draw take a `Viewer`, or anything with an
 | `addRangeRings(viewer, center, radii, style?)` | Rings at each radius in meters, with labels |
 | `circlePositions(center, radius, segments?)` | Positions on a ring measured along the ground |
 | `distanceBetween(a, b)` | Great-circle distance in meters |
+| `bearingBetween(a, b)` | Initial great-circle bearing in degrees clockwise from north |
 | `destinationPoint(start, bearing, distance)` | Where you end up after travelling a distance on a bearing |
 | `boundsOf(places, padding?)` | The `Rectangle` holding every place |
 
